@@ -1,0 +1,51 @@
+body {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.8;
+  color: #222;
+  background: #fff;
+}
+
+h1, h2, h3 { line-height: 1.4; }
+h1 { border-bottom: 3px solid #333; padding-bottom: 8px; }
+h2 { border-left: 6px solid #333; padding-left: 10px; }
+h3 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 2.5em; }
+
+a { color: #0b66c3; }
+
+/* 画像・GIF・動画は幅からはみ出さない */
+img, video { max-width: 100%; height: auto; }
+
+/* 引用（なぜ／どうしたか／どう改善されたか） */
+blockquote {
+  margin: 12px 0;
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border-left: 4px solid #999;
+}
+
+/* 表 */
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #bbb; padding: 6px 12px; }
+th { background: #eee; }
+
+/* コード */
+pre {
+  background: #1e1e1e;
+  color: #eee;
+  padding: 12px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+code { font-family: Consolas, monospace; }
+
+/* 折りたたみ（担当ソースコード） */
+details {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+summary { cursor: pointer; font-weight: bold; }
