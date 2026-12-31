@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OneRoom.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<link rel="stylesheet" href="style.css">
+<h1 id="oneroom">OneRoom</h1>
+<img width="500" height="300" alt="Title_本番用" src="https://github.com/user-attachments/assets/3f16de00-f7d1-4ea8-836d-fea4c7532baf" />
+<h3 id="河原電子ビジネス専門学校ゲームクリエイター科28卒">河原電子ビジネス専門学校　ゲームクリエイター科(28卒)</h3>
+<h3 id="氏名--島本学典しまもとひさのり">氏名 : 島本学典(しまもとひさのり)</h3>
+<h3 id="役割--開発全般">役割 : 開発全般</h3>
+<p>GithubのURL<br>
+https://github.com/Shimamotohisanori/OneRoom</p>
+<p>YoutubeのURL<br>
+https://youtu.be/IGY5SQdr0aE?si=ysM-a21cmIXgu-UD</p>
+<h1 id="目次">目次</h1>
+<p><a id="toc"></a>
+・ <a href="#oneroom">OneRoom</a><br>
+・ <a href="#%E7%9B%AE%E6%AC%A1">目次</a><br>
+・ <a href="#%E4%BD%9C%E5%93%81%E6%A6%82%E8%A6%81">作品概要</a><br>
+・ <a href="#%E5%88%B6%E4%BD%9C%E3%81%97%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89">制作したソースコード</a><br>
+・ <a href="#%E6%93%8D%E4%BD%9C%E8%AA%AC%E6%98%8E">操作説明</a><br>
+・ <a href="#%E3%82%B2%E3%83%BC%E3%83%A0%E8%AA%AC%E6%98%8E">ゲーム説明</a><br>
+　・◇<a href="#san%E5%80%A4%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">SAN値について</a><br>
+・ <a href="#%E5%B7%A5%E5%A4%AB%E3%81%97%E3%81%9F%E7%82%B9">工夫した点</a><br>
+・ <a href="#%E6%8A%80%E8%A1%93%E3%82%A2%E3%83%94%E3%83%BC%E3%83%AB">技術アピール</a></p>
+<h1 id="作品概要">作品概要</h1>
+<p><em><strong>タイトル</strong></em><br>
+　OneRoom(ワンルーム)<br>
+<em><strong>制作人数</strong></em><br>
+　1人(企画・プログラム・UI・演出など開発全般)<br>
+<em><strong>制作期間</strong></em><br>
+　2026年9月～制作中<br>
+<em><strong>ゲームジャンル</strong></em><br>
+　一人称 脱出ホラーゲーム<br>
+<em><strong>プレイ人数</strong></em><br>
+　1人<br>
+<em><strong>使用言語</strong></em><br>
+　C++ / HLSL<br>
+<em><strong>使用ツール</strong></em><br>
+　・Visual Studio 2026<br>
+　・3ds Max 2026<br>
+　・Adobe Photoshop 2026<br>
+　・Effekseer<br>
+　・Notion<br>
+　・GitHub<br>
+　・Fork<br>
+<em><strong>開発環境</strong></em><br>
+　・学校内製エンジン(K2Engine)<br>
+　・Windows11</p>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h1 id="制作したソースコード">制作したソースコード</h1>
+<h3 id="島本学典">島本学典</h3>
+<blockquote>
+<p>個人制作のため、<strong>学校内製エンジン(k2Engine / k2EngineLow)以外のゲーム側のコードはすべて自分で実装</strong>しています。</p>
+</blockquote>
+<details>
+<summary>ディレクトリツリー(全体)</summary>
+<pre class="hljs"><code><div>Game/
+├── main.cpp / system/                ゲームの起動処理
+├── GameScene/                        シーン管理・ゲームオーバー演出
+├── GameCamera/                       一人称カメラ・演出用カメラ
+├── Flashlight/                       懐中電灯
+├── SAN/                              SAN値システム
+├── Key/                              鍵・鍵UI・鍵取得演出
+├── Effect/ EffectManager/            インタラクト可能エフェクト
+├── Hint/ IntroductionUI/             ヒント・操作説明UI
+├── SoundManager/ VolumeAdjustment/   サウンド管理・音量設定
+├── GaugeSpriteRender/                円形ゲージ描画
+├── Source/Actor/
+│   ├── Player/                       プレイヤー
+│   └── Stage/
+│       ├── LightObject/              天井ライト
+│       ├── DarkRoom/                 暗い部屋の謎(キーパッド・紙)
+│       ├── HandSetRoom/              受話器の部屋の謎
+│       ├── PlateRoom/                プレートの部屋の謎(段ボール・スイッチ)
+│       └── Door/                     各部屋のドア・ゴールのドア
+└── Assets/shader/
+    ├── emissiveLight.fx              蛍光灯の自己発光シェーダー
+    └── radialGauge.fx                長押しゲージ用シェーダー
+</div></code></pre>
+</details>
+<details>
+<summary>ゲーム部分</summary>
+<h2 id="核心のゲームシステム">核心のゲームシステム</h2>
+<p>・SAN値システム<br>
+プレイヤーがいる場所の明るさに応じてSAN値を増減させる処理、走り続けた時の減少、音による減少を実装。<br>
+SANCalculation.cpp / .h</p>
+<p>・プレイヤー<br>
+プレイヤーの移動(歩き・走り)、入力処理、モデルの管理を実装。<br>
+Player.cpp / .h<br>
+PlayerController.cpp / .h<br>
+PlayerModel.cpp / .h<br>
+Actor.cpp / .h</p>
+<p>・懐中電灯<br>
+一人称カメラに追従する懐中電灯のモデルとスポットライト、ON/OFFのフェード処理を実装。<br>
+Flashlight.cpp / .h</p>
+<p>・鍵システム<br>
+鍵の取得・所持数の管理、鍵UIを実装。<br>
+Key.cpp / .h<br>
+KeyItem.cpp / .h<br>
+KeyUI.cpp / .h</p>
+</details>
+<details>
+<summary>ステージ & 謎解き</summary>
+<h2 id="ステージ--謎解き">ステージ &amp; 謎解き</h2>
+<p>・天井ライト<br>
+常時点灯・不定期に点滅・モデルのみ、の3種類のライトと、SAN値計算用の明るさ計算を実装。<br>
+LightObject.cpp / .h</p>
+<p>・暗い部屋の謎<br>
+ライトを消すと数字が浮かぶ紙と、数字を入力するキーパッドを実装。<br>
+DarkRoom.cpp / .h<br>
+Paper.cpp / .h<br>
+KeyPad.cpp / .h</p>
+<p>・受話器の部屋の謎<br>
+複数の受話器から正解を探す謎と、手がかりの紙を実装。<br>
+HandSetRoom.cpp / .h<br>
+Phone.cpp / .h<br>
+PhonePaper.cpp / .h</p>
+<p>・プレートの部屋の謎<br>
+段ボールを運んでスイッチ(プレート)を押す謎を実装。<br>
+PlateRoom.cpp / .h<br>
+Plate.cpp / .h<br>
+DanBall.cpp / .h</p>
+<p>・ドア<br>
+ドアの基底クラスと、各部屋・ゴールのドアを実装。<br>
+Door.cpp / .h<br>
+DarkRoomDoor.cpp / .h<br>
+HandSetRoomDoor.cpp / .h<br>
+PlateRoomDoor.cpp / .h<br>
+GoalDoor.cpp / .h</p>
+</details>
+<details>
+<summary>UI & 演出・カメラ</summary>
+<h2 id="ui--演出カメラ">UI &amp; 演出・カメラ</h2>
+<p>・カメラシステム<br>
+一人称カメラの操作と、外部の演出からカメラを動かすための演出モードを実装。<br>
+GameCamera.cpp / .h</p>
+<p>・鍵取得時のカメラワーク<br>
+謎を解いた時に、カメラが鍵の出現場所へ移動して映す演出を実装。<br>
+KeyGetDirector.cpp / .h</p>
+<p>・ゲームオーバー演出<br>
+SAN値が0になった後の脅かし演出と、Bボタン長押しでのスキップ機能を実装。<br>
+GameOverDirector.cpp / .h<br>
+GaugeSpriteRender.cpp / .h</p>
+<p>・SAN値UI &amp; 演出<br>
+SAN値に応じた文字色の変化、画面の赤み・心臓音、ノイズ演出を実装。<br>
+SANUI.cpp / .h<br>
+SANRedEffect.cpp / .h<br>
+SANWhiteNoise.cpp / .h</p>
+<p>・インタラクト可能エフェクト<br>
+調べられるオブジェクトに近づいた時だけ表示されるエフェクトを実装。<br>
+CanActionEffect.cpp / .h<br>
+ArrowEffect.cpp / .h<br>
+EffectManager.cpp / .h</p>
+<p>・ヒント・操作説明UI<br>
+各部屋の謎のヒントと、画面右下の操作説明を実装。<br>
+Hint.cpp / .h<br>
+IntroductionUI.cpp / .h</p>
+<p>・状態遷移UI<br>
+タイトル、チュートリアル、ポーズ、ロード、ゲームクリア、ゲームオーバー画面、フェードを実装。<br>
+Title.cpp / .h<br>
+Tutorial.cpp / .h<br>
+Pause.cpp / .h<br>
+LoadingScene.cpp / .h<br>
+GameClear.cpp / .h<br>
+GameOver.cpp / .h<br>
+Fade.cpp / .h<br>
+Game.cpp / .h</p>
+</details>
+<details>
+<summary>シェーダー</summary>
+<h2 id="シェーダー">シェーダー</h2>
+<p>・自己発光シェーダー<br>
+蛍光灯のモデル自体を光らせ、ライトの点滅と同期させるシェーダーを実装。<br>
+emissiveLight.fx</p>
+<p>・円形ゲージシェーダー<br>
+ボタン長押しの進行度を円形に表示するシェーダーを実装。<br>
+radialGauge.fx</p>
+</details>
+<details>
+<summary>サウンド</summary>
+<h2 id="サウンド">サウンド</h2>
+<p>・サウンド管理<br>
+BGM・SEの再生と管理を実装。<br>
+SoundManager.cpp / .h</p>
+<p>・音量設定<br>
+BGM・SEの音量を調整する設定画面を実装。<br>
+VolumeAdjustment.cpp / .h</p>
+</details>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h1 id="操作説明">操作説明</h1>
+<img width="800" height="500" alt="操作説明" src="https://github.com/user-attachments/assets/2b0f891e-a96d-4e8f-87a0-80491601738e" />
+<p><a href="#toc">↑目次に戻る</a></p>
+<h1 id="ゲーム説明">ゲーム説明</h1>
+<blockquote>
+<p>このゲームは、暗い部屋に閉じ込められた主人公が、謎を解きながら3つの鍵を集めて脱出する一人称ホラーゲームです。</p>
+</blockquote>
+<blockquote>
+<p>頼りになるのは手に持った懐中電灯だけです。<br>
+暗い場所にいるとSAN値(正気度)が下がり、0になるとゲームオーバーになります。</p>
+</blockquote>
+<blockquote>
+<p>部屋は3つあり、それぞれの謎を解くと鍵が1つ手に入ります。<br>
+3つの鍵を集めてゴールのドアを開けるとゲームクリアです。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>部屋</th>
+<th>謎の内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>プレートの部屋</td>
+<td>段ボールを運んでスイッチ(プレート)を押す</td>
+</tr>
+<tr>
+<td>暗い部屋</td>
+<td>ライトを消すと紙に数字が浮かぶ → キーパッドに入力する</td>
+</tr>
+<tr>
+<td>受話器の部屋</td>
+<td>複数の受話器の中から、正解の1つを探し、正しいパスワードを打ち込む</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="san値について">◇SAN値について</h3>
+<blockquote>
+<p>画面左上の数字がSAN値です。<br>
+SAN値は次のルールで増減します。</p>
+</blockquote>
+<blockquote>
+<img width="500" height="300" alt="MAXSAN" src="https://github.com/user-attachments/assets/64547006-7900-451f-a371-8dfe83e90cab" />
+</blockquote>
+<p>・明るい場所にいると<strong>回復</strong><br>
+・真っ暗な場所に<strong>3秒以上</strong>いると<strong>減少</strong><br>
+・<strong>3秒以上走り続ける</strong>と、1秒ごとに<strong>減少</strong><br>
+・物音がすると<strong>15減少</strong></p>
+<blockquote>
+<p>「明るい場所にいたい」けれど「ライトを消さないと解けない謎もある」という、<strong>明るさと暗さの駆け引き</strong>がこのゲームの軸です。</p>
+</blockquote>
+<img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/5b828d80-db2b-417f-a204-71279d97ce4f" />
+<p><a href="#toc">↑目次に戻る</a></p>
+<h1 id="工夫した点">工夫した点</h1>
+<h3 id="ゲームオーバー演出をスキップできるようにした">①ゲームオーバー演出をスキップできるようにした</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+怖がりな人がプレイした際に、ゲームオーバー時のホラー表現をスキップできることによって、プレイしやすくしたかったためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・演出中に<strong>Bボタンを2.5秒長押し</strong>すると、スキップできるようにしました。<br>
+・押している間は、ボタン画像の上に<strong>緑の円形ゲージ</strong>が溜まるようにしました。<br>
+・ゲージは、自作シェーダー(radialGauge.fx)で描画しています。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+長押し式にしたことで<strong>誤ってスキップしてしまうことが無く</strong>、初めての人は演出を最後まで楽しめ、2回目以降の人や怖がりな人はすぐにリトライできるようになりました。</p>
+</blockquote>
+<img width="500" height="300" alt="GameOveerSkip_2" src="https://github.com/user-attachments/assets/35dc76a7-1106-451a-8391-27589aa097f6" />
+<h3 id="スキップの流れ">スキップの流れ</h3>
+<img width="800" height="150" alt="flow_skip" src="https://github.com/user-attachments/assets/b87be139-f9ed-45d3-803d-b016c28e3d13" />
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="san値によって文字色画面の色が変わるようにした">②SAN値によって文字色・画面の色が変わるようにした</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+数字が減っていくだけでは、プレイヤーが画面の隅を見ていないと危険に気づけないためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・SAN値の文字色を<strong>緑(100) → 白(50) → 赤(0)</strong> と滑らかに変化させました。<br>
+・SAN値が60以下になると<strong>画面の縁が赤くなり</strong>、SAN値が低いほど<strong>速く縁が脈打つ</strong>ようにしました。<br>
+・同時に<strong>心臓の音</strong>を鳴らし、SAN値が低いほど再生速度(ピッチ)を上げて、鼓動が速くなるようにしました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+目(色・赤み)と耳(心臓音)の両方で危険を伝えるので、<strong>UIを見ていなくても「明るい所へ行かなきゃ」と気づける</strong>ようになりました。</p>
+</blockquote>
+<p><img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" /></p>
+<h3 id="san値と演出の対応">SAN値と演出の対応</h3>
+<img width="900" height="100" alt="flow_san_color" src="https://github.com/user-attachments/assets/70e0fbbb-5aff-456c-b1e2-2aa53513e9ee" />
+<table>
+<thead>
+<tr>
+<th style="text-align:center">SAN値</th>
+<th style="text-align:center">文字の色</th>
+<th style="text-align:center">画面の赤み</th>
+<th style="text-align:center">心臓の音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">100 ～ 61</td>
+<td style="text-align:center"><span style="color:#1a9a3a"><strong>緑</strong></span> → <span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近づく</td>
+<td style="text-align:center">なし</td>
+<td style="text-align:center">なし</td>
+</tr>
+<tr>
+<td style="text-align:center">60 ～ 51</td>
+<td style="text-align:center"><span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span>に近い<span style="color:#1a9a3a"><strong>緑</strong></span></td>
+<td style="text-align:center">出始める</td>
+<td style="text-align:center">鳴り始める</td>
+</tr>
+<tr>
+<td style="text-align:center">50 ～ 1</td>
+<td style="text-align:center"><span style="background:#444;color:#fff;padding:0 6px;border-radius:3px">白</span> → <span style="color:#d93025"><strong>赤</strong></span>に近づく</td>
+<td style="text-align:center">低いほど<strong>濃く・速く脈打つ</strong></td>
+<td style="text-align:center">低いほど<strong>速い鼓動</strong></td>
+</tr>
+<tr>
+<td style="text-align:center">0</td>
+<td style="text-align:center"><span style="color:#d93025"><strong>赤</strong></span></td>
+<td style="text-align:center">最大</td>
+<td style="text-align:center">最速 → ゲームオーバー</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="インタラクトできるオブジェクトにエフェクトを付けた">③インタラクトできるオブジェクトにエフェクトを付けた</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+暗い部屋では、どれが調べられる物なのか分からず、プレイヤーが迷ってしまうためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・Effekseerでチェックマークのエフェクトを作りました。<br>
+・プレイヤーが<strong>一定距離以内</strong>にいて、かつカメラとの<strong>間に壁が無い</strong>時だけ表示するようにしました。<br>
+・壁があるかどうかは、物理エンジンのレイキャストで判定しています。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+壁越しにエフェクトが透けて見える違和感が無くなり、<strong>近づくと自然に気づける誘導</strong>になりました。</p>
+</blockquote>
+<img width="500" height="300" alt="Effect" src="https://github.com/user-attachments/assets/c1c25afb-261c-49e4-b117-8ab9ad511c8f" />
+<h3 id="エフェクトを表示するかどうかの判定毎フレーム">エフェクトを表示するかどうかの判定(毎フレーム)</h3>
+<img width="800" height="300" alt="flow_effect" src="https://github.com/user-attachments/assets/f3913417-51c2-4a89-97d5-59d4d967b293" />
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="ヒントを付けて謎解きの難易度を調整した">④ヒントを付けて謎解きの難易度を調整した</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+謎が解けずに詰まってしまうと、ホラーの緊張感よりもイライラの方が大きくなってしまうためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・各部屋に入った時に、答えそのものではなく<strong>考える方向だけを示す</strong>一言ヒントを表示するようにしました。<br>
+・受話器の部屋：「どれか一つが正解の受話器だ」<br>
+・プレートの部屋：「スイッチを押せる物を探そう…」<br>
+・暗い部屋：「明るさが変わると、何かが変わるかも」</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+答えを教えないので<strong>自分で解けた</strong>という達成感を残しつつ、詰まってしまうことを減らせました。</p>
+</blockquote>
+<img width="700" height="150" alt="Hint_Plate" src="https://github.com/user-attachments/assets/1826efb9-10a7-4848-bf85-6633c827e777" />
+<img width="700" height="150" alt="Hint_Drak" src="https://github.com/user-attachments/assets/7fffa005-c0df-4483-9495-95fe4d290506" />  
+<img width="700" height="150" alt="Hint_Phone" src="https://github.com/user-attachments/assets/9d88b637-f75b-4d58-9d3f-6953b816f400" />  
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="ライトの点滅でホラーらしさを表現した">⑤ライトの点滅でホラーらしさを表現した</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+一定のリズムで点滅するライトは機械的で、怖さよりも「作られた演出」っぽさが出てしまうためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・「安定して点いている時間」と「チカチカする時間」を<strong>毎回乱数で変える</strong>ようにしました。<br>
+・詳しくは<a href="#%E2%91%A0%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E7%82%B9%E6%BB%85%E5%87%A6%E7%90%86%E3%81%A8%E3%83%A9%E3%82%A4%E3%83%88%E8%87%AA%E4%BD%93%E3%82%92%E7%99%BA%E5%85%89%E3%81%95%E3%81%9B%E3%82%8B%E5%87%A6%E7%90%86">技術アピール①</a>で説明しています。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+次にいつ消えるか予測できないので、<strong>プレイヤーが常に不安を感じる空間</strong>になりました。</p>
+</blockquote>
+<img width="500" height="300" alt="Light_Flash_2" src="https://github.com/user-attachments/assets/65855582-6fa2-468c-bf5e-5ad0389bd8a8" />
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="カメラワークでどこで何が起きたかを分かりやすくした">⑥カメラワークで「どこで何が起きたか」を分かりやすくした</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+謎を解いた時に鍵が離れた場所に出てくると、プレイヤーには<strong>どこに出たのか分からない</strong>ためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・謎を解くと、カメラが自動で鍵の出現場所へ移動するようにしました。<br>
+・鍵を映して少し止まった後、元の視点へ戻るようにしました。<br>
+・詳しくは<a href="#%E2%91%A3%E3%82%AB%E3%83%A1%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E5%87%A6%E7%90%86">技術アピール④</a>で説明しています。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+「謎を解いた → 鍵が出た」という流れがひと目で伝わり、<strong>次にどこへ行けばいいか迷わなくなりました</strong>。</p>
+</blockquote>
+<img width="500" height="300" alt="Camera_Work" src="https://github.com/user-attachments/assets/e7292a09-f154-4d0f-b091-858d301b6c38" />
+<p><a href="#toc">↑目次に戻る</a></p>
+<h1 id="技術アピール">技術アピール</h1>
+<blockquote>
+<p>コードは、説明に関係する<strong>要点の部分だけ</strong>を抜き出しています。全体は<a href="https://github.com/Shimamotohisanori/OneRoom">GitHub</a>で見られます。</p>
+</blockquote>
+<h3 id="ライトの点滅処理とライト自体を発光させる処理">①ライトの点滅処理と、ライト自体を発光させる処理</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+エンジンのスポットライトは「床や壁を照らす光」しか出せず、<strong>ライトのモデル自体は光りません</strong>。<br>
+そのため、光が点滅しても蛍光灯の見た目は明るいまま、という違和感がありました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・<strong>点滅</strong>：「安定(Stable)」と「チカチカ(Burst)」の2つの状態を持つステートマシンにし、点いている時間・チカチカの回数(3～8回)・1回ごとの明るさを、すべて乱数で決めるようにしました。<br>
+・<strong>発光</strong>：自己発光シェーダー(emissiveLight.fx)を自作しました。ライティングを行わずに、テクスチャの色に発光色を掛けて出力するので、ブルームで自然ににじんで光ります。<br>
+・<strong>同期</strong>：スポットライトとシェーダーに<strong>同じ明るさの値</strong>を渡すことで、光とモデルの点滅をぴったり合わせました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+光とモデルが一緒に点滅するようになり、<strong>「本当に蛍光灯が壊れかけている」リアルさ</strong>が出ました。<br>
+また、ライトの種類(常時点灯 / 点滅 / モデルのみ)をenumで切り替えられるようにしたので、<strong>ステージに配置する時は種類を指定するだけ</strong>で済むようになりました。</p>
+</blockquote>
+<blockquote>
+<img width="500" height="300" alt="Light_Flash_2" src="https://github.com/user-attachments/assets/3141a563-8a97-4f1a-96ac-e1b00cf9b5ce" />
+</blockquote>
+<h3 id="点滅の仕組みステートマシン">点滅の仕組み(ステートマシン)</h3>
+<img width="800" height="150" alt="state_light" src="https://github.com/user-attachments/assets/5e6a9cdb-c959-427d-809c-d287f32b1d08" />
+<h3 id="光とモデルの点滅を同期させる仕組み">光とモデルの点滅を同期させる仕組み</h3>
+<img width="500" height="275" alt="flow_light_sync" src="https://github.com/user-attachments/assets/f3d5d4ff-2566-467b-ae67-7cb3bd8fdd06" />
+<blockquote>
+<p>明るさの値を1つだけ持ち、それを<strong>光とモデルの両方に渡す</strong>ことで、ズレずに同時に点滅します。<br>
+C++とシェーダーの間でデータを受け渡すため、定数バッファの並びと<strong>16バイト境界</strong>を両方で合わせています。</p>
+</blockquote>
+<h3 id="lightobjectcppチカチカ中の処理">LightObject.cpp(チカチカ中の処理)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">/** 点灯⇔消灯を反転し、明るさと継続時間を毎回ランダムに決める */</span>
+m_burstOn = !m_burstOn;
+m_intensity = m_burstOn
+	? <span class="hljs-built_in">RandomRange</span>(BURST_ON_INTENSITY_MIN, BURST_ON_INTENSITY_MAX)
+	: <span class="hljs-built_in">RandomRange</span>(BURST_OFF_INTENSITY_MIN, BURST_OFF_INTENSITY_MAX);
+m_timer = <span class="hljs-built_in">RandomRange</span>(BURST_TIME_MIN, BURST_TIME_MAX);
+</div></code></pre>
+<h3 id="lightobjectcpp光とモデルへ同じ明るさ倍率を渡す">LightObject.cpp(光とモデルへ同じ明るさ倍率を渡す)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">/** スポットライト:色に明るさ倍率(m_intensity)を掛ける */</span>
+Vector3 color = m_color;
+color *= s_isAllLightsOff ? <span class="hljs-number">0.0f</span> : m_intensity;
+ 
+<span class="hljs-comment">/** モデルの発光:同じ m_intensity を2乗して使う(消灯の瞬間がはっきり暗くなる) */</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> intensity = s_isAllLightsOff ? <span class="hljs-number">0.0f</span> : <span class="hljs-built_in">powf</span>(m_intensity, EMISSIVE_INTENSITY_POW);
+m_emissiveData.emissiveColor = m_color;
+m_emissiveData.emissiveColor *= intensity * EMISSIVE_POWER;
+</div></code></pre>
+<h3 id="emissivelightfxライティングせず発光色を掛けて出力">emissiveLight.fx(ライティングせず、発光色を掛けて出力)</h3>
+<pre class="hljs"><code><div>float4 albedo = g_albedo.Sample(g_sampler, psIn.uv);
+float3 color = albedo.rgb * (g_baseBrightness + g_emissiveColor * mask);
+</div></code></pre>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="一人称視点で懐中電灯やオブジェクトを視点に追従させる処理">②一人称視点で、懐中電灯やオブジェクトを視点に追従させる処理</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+懐中電灯をカメラに完全に固定すると、視点を動かした時に<strong>画面に貼り付いた画像</strong>のように見えて不自然でした。<br>
+また、右手に持ったモデルの位置から光を出すと、光が画面の中央からズレてしまう問題がありました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・<strong>手持ちの遅れ</strong>：ライトの向きを、カメラの向きへ毎フレーム少しずつ近づける(Lerp)ことで、少し遅れてついてくるようにしました。<br>
+・<strong>光を中央に集める</strong>：光の出口はモデルの先端、狙う先は<strong>追従した前方向の400先</strong>にして、右手から出た光が画面の中央に集まるようにしました。<br>
+・<strong>真上・真下対策</strong>：真上や真下を向いた時に外積の計算が崩れる場合は、カメラの右方向を代わりに使い、回転が壊れないようにしました。<br>
+・<strong>ちらつき</strong>：周期の違うsin波を掛け合わせて明るさを±3%だけ揺らし、電球らしさを出しました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+視点を動かすとライトが少し遅れてついてくる<strong>手に持っている感覚</strong>が出て、没入感が上がりました。<br>
+モデルと光は同じ「遅れた向き」を基準にしているので、<strong>見た目と光がズレることもありません</strong>。</p>
+</blockquote>
+<img width="500" height="300" alt="FLashLight" src="https://github.com/user-attachments/assets/3e3c2904-d838-41ca-b30d-614e4988e755" />
+<h3 id="光を画面中央に集める仕組み上から見た図">光を画面中央に集める仕組み(上から見た図)</h3>
+<img width="1200" height="700" alt="flashlight_aim" src="https://github.com/user-attachments/assets/801c88a1-4292-4c31-ab40-2b3f840a3ce2" />
+<blockquote>
+<p>光をそのまま「カメラの正面と同じ向き」に出すと、右手の位置からまっすぐ進むので<strong>画面の右側</strong>を照らしてしまいます。<br>
+そこで、光の向きを<strong>懐中電灯の先端 → 注視点</strong>にすることで、画面の中央を照らすようにしました。</p>
+</blockquote>
+<blockquote>
+<p>ベクトルの計算が中心で文章だけでは伝わりにくいため、要点の行だけプログラムも載せています。</p>
+</blockquote>
+<h3 id="flashlightcppupdatetransform-の要点">Flashlight.cpp(UpdateTransform の要点)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">/** 手持ちの遅れ:前方向ベクトルを、カメラの向きへ少しずつ近づける */</span>
+<span class="hljs-type">float</span> t = <span class="hljs-built_in">min</span>(FOLLOW_SPEED * g_gameTime-&gt;<span class="hljs-built_in">GetFrameDeltaTime</span>(), <span class="hljs-number">1.0f</span>);
+m_smoothedForward.<span class="hljs-built_in">Lerp</span>(t, m_smoothedForward, camForward);
+m_smoothedForward.<span class="hljs-built_in">Normalize</span>();
+ 
+<span class="hljs-comment">/** 光の出口はモデル先端、狙いは追従した前方向の先 → 光が画面中央に集まる */</span>
+m_lightPosition = modelPos + m_smoothedForward * MUZZLE_DISTANCE;
+Vector3 aimPoint = camPos + m_smoothedForward * AIM_DISTANCE;
+m_lightDirection = aimPoint - m_lightPosition;
+m_lightDirection.<span class="hljs-built_in">Normalize</span>();
+</div></code></pre>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="san値が明るさによって増減する処理">③SAN値が明るさによって増減する処理</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+「暗い場所が怖い」というホラーの感覚を、<strong>ゲームのルールとして体験させたかった</strong>ためです。<br>
+ただ、画面のピクセルから明るさを読み取る方法は処理が重く扱いも難しいため、別の方法を考えました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・作られたライトはすべて、static な <code>std::vector&lt;LightObject*&gt;</code> に<strong>自動で登録</strong>されるようにしました(コンストラクタで追加、デストラクタで削除)。<br>
+・プレイヤーの位置での明るさを、各ライトの<strong>距離による減衰 × 角度による減衰 × 色の明るさ × 点滅の明るさ</strong>で計算して合計しています。<br>
+・明るさに<strong>2つのしきい値</strong>を設け、「明るい＝回復 / 中間＝変化なし / 暗い＝3秒後から減少」の3段階にしました。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点滅するライトの下で、回復と減少が細かく切り替わってしまう</td>
+<td>明るさの値を<strong>なめらかにしてから</strong>判定する</td>
+</tr>
+<tr>
+<td>見た目の光の範囲ぴったりで判定すると、光の縁に立った時に回復しない</td>
+<td>判定用の角度を見た目の<strong>1.5倍</strong>に広げ、見た目用とパラメータを分けた</td>
+</tr>
+<tr>
+<td>暗い所に一瞬入っただけで減るのは理不尽</td>
+<td><strong>3秒の猶予時間</strong>を設けた</td>
+</tr>
+<tr>
+<td>数字が一気に変わると変化が分かりにくい</td>
+<td>表示する数字が、実際の値を<strong>差に応じた速さで追いかける</strong>ようにした</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+画面の読み取りを使わず、<strong>CPU側の軽い計算だけで「光の当たり具合」を判定</strong>できるようになりました。<br>
+ライトを追加しても自動で計算対象になるので、<strong>ステージを作り込んでもSAN値側のコードを変更する必要がありません</strong>。</p>
+</blockquote>
+<img width="500" height="300" alt="SAN" src="https://github.com/user-attachments/assets/c3bd63e2-f44e-40b0-8b93-1eaf9881f6a6" />
+<h3 id="明るさを計算する流れ">明るさを計算する流れ</h3>
+<img width="1300" height="400" alt="flow_brightness" src="https://github.com/user-attachments/assets/7f292b6d-acfe-4264-b0a9-f89e23c37e92" />
+<blockquote>
+<p>1つのライトの明るさは、距離・角度による減衰を組み合わせていて図だけでは伝わりにくいため、要点の行だけプログラムも載せています。</p>
+</blockquote>
+<h3 id="lightobjectcpp1つのライトの明るさ">LightObject.cpp(1つのライトの明るさ)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">/** 色の明るさ × 点滅の明るさ倍率 */</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> baseBrightness = luminance * m_intensity;
+ 
+<span class="hljs-comment">/** 距離による減衰 / 角度による減衰(判定の円錐は、描画の1.5倍に広げている) */</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> rangeAffect = <span class="hljs-built_in">powf</span>(<span class="hljs-number">1.0f</span> - dist / m_range, SAN_RANGE_POW);
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> angleAffect = <span class="hljs-built_in">powf</span>(<span class="hljs-number">1.0f</span> - (<span class="hljs-number">1.0f</span> - SAN_BRIGHTNESS_EDGE_RATIO) * (angle / spotRad), SAN_ANGLE_POW);
+ 
+<span class="hljs-keyword">return</span> baseBrightness * rangeAffect * angleAffect;
+</div></code></pre>
+<h3 id="lightobjectcpp全ライトの明るさを合計">LightObject.cpp(全ライトの明るさを合計)</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> LightObject* light : s_lights) {
+	sum += light-&gt;<span class="hljs-built_in">GetBrightnessAt</span>(position);
+}
+</div></code></pre>
+<p><a href="#toc">↑目次に戻る</a></p>
+<h3 id="カメラワークに関する処理">④カメラワークに関する処理</h3>
+<blockquote>
+<p><strong>理由</strong><br>
+鍵取得の演出とゲームオーバーの演出が、それぞれ直接カメラを動かすと、<strong>通常の一人称操作とカメラの取り合いになり、バグの原因になる</strong>ためです。</p>
+</blockquote>
+<blockquote>
+<p><strong>どうやって</strong><br>
+・GameCameraに<strong>演出モード</strong>を用意し、演出中は <code>SetDirectionView(位置, 注視点)</code> で外からカメラを指定し、終わったら <code>EndDirection()</code> で通常の操作に戻すようにしました。カメラを動かす<strong>入口を1つにまとめています</strong>。<br>
+・<strong>鍵取得演出</strong>：「移動 → 止まる → 戻る」をフェーズで管理し、最初と最後がゆっくりになる補間(smoothstep)でなめらかに動かしています。<br>
+・<strong>ゲームオーバー演出</strong>：「暗転 → 見回す → 背後で物音 → 振り返る → 何もいない → 前を向く → 静寂 → 脅かし」を<strong>13個の状態を持つステートマシン</strong>で作り、「間(ま)」の長さを秒数で細かく調整できるようにしました。</p>
+</blockquote>
+<blockquote>
+<p><strong>どう改善されたか</strong><br>
+カメラを動かす処理がGameCameraの入口にまとまったので、<strong>新しい演出を追加しても通常の操作を壊さない</strong>設計になりました。<br>
+また、状態ごとに処理を分けたことで、「振り返るまでの間をもう0.5秒長く」といった<strong>演出の調整がしやすく</strong>なりました。</p>
+</blockquote>
+<blockquote>
+<img width="500" height="300" alt="GameOver_FirstScene" src="https://github.com/user-attachments/assets/dc5ba41b-0df1-4993-b53d-9530ed53852a" />
+</blockquote>
+<h3 id="カメラを動かす入口を1つにまとめた設計">カメラを動かす入口を1つにまとめた設計</h3>
+<img width="800" height="350" alt="flow_camera_entry" src="https://github.com/user-attachments/assets/338eca1b-172b-4e1f-b97c-fc8ea637fc05" />
+>演出中は通常の操作を受け付けず、演出が終わったら `EndDirection()` で操作を戻します。  
+>カメラを直接動かすのは GameCamera だけなので、**取り合いが起きません**。
+<h3 id="gamecamerah外から演出で動かすための入口">GameCamera.h(外から演出で動かすための入口)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">/** 演出用: 指定した位置と注視点にカメラを置く(演出中は毎フレーム呼ぶ) */</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SetDirectionView</span><span class="hljs-params">(<span class="hljs-type">const</span> Vector3&amp; pos, <span class="hljs-type">const</span> Vector3&amp; target)</span></span>;
+ 
+<span class="hljs-comment">/** 演出を終えて、通常のカメラに戻す */</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">EndDirection</span><span class="hljs-params">()</span> </span>{ m_isDirection = <span class="hljs-literal">false</span>; }
+</div></code></pre>
+<h3 id="鍵取得演出のカメラの動き">鍵取得演出のカメラの動き</h3>
+<img width="1000" height="100" alt="flow_key_camera" src="https://github.com/user-attachments/assets/8043b6ae-c37e-492a-8efe-a7ac863d62f4" />
+<h3 id="ゲームオーバー演出の流れステートマシン">ゲームオーバー演出の流れ(ステートマシン)</h3>
+<img width="800" height="350" alt="flow_gameover" src="https://github.com/user-attachments/assets/ce61bce5-8b5d-4556-80a8-d876af8db0fe" />
+>状態ごとに待ち時間を定数で持っているので、「振り返るまでの間をもう0.5秒長く」といった調整は**数字を1つ変えるだけ**で済みます。
+<p><a href="#toc">↑目次に戻る</a></p>
+
+</body>
+</html>
