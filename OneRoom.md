@@ -309,7 +309,7 @@ SAN値は次のルールで増減します。
 <img width="500" height="300" alt="SAN_Green" src="https://github.com/user-attachments/assets/fbc25785-27c7-4c09-a75d-827f2a5042c1" /> <img width="500" height="300" alt="SAN_White" src="https://github.com/user-attachments/assets/d9ebc8cf-b173-4a16-ac55-2dabaffe748d" /> <img width="500" height="300" alt="SAN_Red" src="https://github.com/user-attachments/assets/4c7064b0-0e96-435c-a6f1-22eeef5709e2" />
  
 ### SAN値と演出の対応
-<img width="695" alt="SAN値と文字色の対応" src="images/flow_san_color.png" />
+<img width="900" height="100" alt="flow_san_color" src="https://github.com/user-attachments/assets/70e0fbbb-5aff-456c-b1e2-2aa53513e9ee" />
  
 | SAN値 | 文字の色 | 画面の赤み | 心臓の音 |
 | :---: | :---: | :---: | :---: |
@@ -461,17 +461,8 @@ float3 color = albedo.rgb * (g_baseBrightness + g_emissiveColor * mask);
 <img width="500" height="300" alt="FLashLight" src="https://github.com/user-attachments/assets/3e3c2904-d838-41ca-b30d-614e4988e755" />
  
 ### 光を画面中央に集める仕組み(上から見た図)
-```
-                    ● 注視点(追従した前方向の400先)
-                   ╱│
-                  ╱ │
-           光の向き  │ カメラの正面
-                ╱   │
-               ╱    │
-    懐中電灯 ■      │
-    (右手の位置)     │
-                    ◎ カメラ(プレイヤーの目)
-```
+<img width="1200" height="700" alt="flashlight_aim" src="https://github.com/user-attachments/assets/801c88a1-4292-4c31-ab40-2b3f840a3ce2" />
+
 >光をそのまま「カメラの正面と同じ向き」に出すと、右手の位置からまっすぐ進むので**画面の右側**を照らしてしまいます。  
 >そこで、光の向きを**懐中電灯の先端 → 注視点**にすることで、画面の中央を照らすようにしました。
  
