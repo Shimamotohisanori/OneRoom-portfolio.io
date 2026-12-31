@@ -112,3 +112,24 @@ img[alt^="flow_"], img[alt="state_light"], img[alt="flashlight_aim"],
   box-sizing: border-box;          /* 余白を含めて幅に収める */
   padding: 12px;                   /* 図のまわりの白い余白 */
 }
+
+/* ===== コードの文字をはっきり見せる ===== */
+/* 通常の文字・ディレクトリツリーは白 */
+pre, pre code, pre span {
+  color: #ffffff !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+pre { background: #121214 !important; position: relative; z-index: 1; }   /* 画面端の影より手前に出す */
+
+/* コメント：緑 */
+pre span.c, pre span.c1, pre span.cm, pre span.cs, pre span.pl-c { color: #8fd68f !important; }
+/* キーワード(const, float, for など)：水色 */
+pre span.k, pre span.kt, pre span.kd, pre span.kr, pre span.pl-k { color: #7cc7ff !important; }
+/* 関数名：黄色 */
+pre span.nf, pre span.pl-en { color: #ffe08a !important; }
+/* 数字・定数：オレンジ */
+pre span.m, pre span.mi, pre span.mf, pre span.mh, pre span.pl-c1 { color: #ffab70 !important; }
+/* 文字列：ピンク */
+pre span.s, pre span.s1, pre span.s2, pre span.pl-s { color: #ff9eae !important; }
